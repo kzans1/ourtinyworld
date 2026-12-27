@@ -23,7 +23,7 @@ nav div{display:flex;gap:4px}nav div a{padding:10px;font-weight:700;text-decorat
 .hill img{position:absolute;left:50%;bottom:22%;width:clamp(270px,38vw,400px);transform:translateX(-50%)}
 @media(max-width:480px){nav div a{padding:10px 7px;font-size:15px}.logo{font-size:22px}}
 </style>
-<header class="hero"><nav class="in"><a class="logo" href="#top">Our Tiny World</a><div><a href="#comics">Comics</a><a href="#about">About</a></div></nav>
+<header class="hero"><nav class="in"><a class="logo" href="#top">Our Tiny World</a><div><a href="#comics">Comics</a><a href="#story">Story</a><a href="#about">About</a></div></nav>
 <div class="top in" id="top"><h1>Our Tiny World</h1><p>Little comics about being in love and mostly staying home.</p><a class="btn" href="#comics">Read the comics</a></div>
 <div class="hill"><img src="img/pair.webp" alt="A curly-haired man asleep on his front, a long-haired woman asleep on his back"></div></header>
 <style>
@@ -35,6 +35,12 @@ nav div{display:flex;gap:4px}nav div a{padding:10px;font-weight:700;text-decorat
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card b{font-size:21px}}
 </style>
 <main><section class="comics" id="comics"><div class="in"><h2>The comics</h2><div class="grid" id="grid"></div></div></section>
+<style>
+.story{background:#fff;padding-block:0 72px}.story .bar{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}.story .bar div{display:flex;gap:8px}
+.film{overflow-x:auto;border-block:2px solid var(--ink);scrollbar-color:var(--red) #fff}.film img{display:block;height:clamp(300px,42vw,480px);width:auto;max-width:none}
+</style>
+<section class="story" id="story"><div class="in bar"><h2>How much does he love her?</h2><div><button class="btn" id="back">Back</button><button class="btn" id="fwd">See how much</button></div></div>
+<div class="film" id="film" tabindex="0" role="region" aria-label="Comic that scrolls sideways"><img src="img/love-story.jpg" width="2923" height="960" alt="He holds a big red heart and says: I love you so, so, so much. Hearts fly to the right, more and more of them, until one hits her with an arrow and she falls over smiling."></div></section>
 <style>
 .charge{background:var(--pink);padding-block:64px}.charge .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .charge p{margin:12px 0 22px;max-width:40ch}.stage{text-align:center}.stage img{width:min(320px,80%);display:block;margin:18px auto 0}
@@ -53,15 +59,16 @@ footer{background:var(--deep);color:#d5dbf2;padding-block:0 28px;font-size:15px}
 dialog{border:2px solid var(--ink);border-radius:18px;padding:18px;width:min(560px,94vw);background:#fff;color:var(--ink)}dialog::backdrop{background:rgb(28 40 87/.8)}
 dialog img{width:100%;max-height:62vh;object-fit:contain;display:block}dialog h3{font-size:30px;margin:12px 0 14px}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{padding:0 16px}.row .btn:last-child{margin-left:auto}
 </style>
-<section class="about" id="about"><div class="in"><div><h2>Two people, one small world</h2><p>He has big curly hair and blue pyjamas. She has long wavy hair and always wears yellow. They nap, share a sofa and miss each other from the next room.</p><p>New drawings go up on Instagram first. If one of them is about someone you know, send it to them.</p><a class="btn" href="https://www.instagram.com/ourtinyworld.co/">Follow @ourtinyworld.co</a></div><img src="img/night.jpg" alt="The couple asleep in bed under a starry sky"></div></section></main>
+<section class="about" id="about"><div class="in"><div><h2>Two people, one small world</h2><p>He has big curly hair and blue pyjamas. She has long wavy hair and always wears yellow. They nap, recharge on hugs and miss each other from the next room.</p><p>New drawings go up on Instagram first. If one of them is about someone you know, send it to them.</p><a class="btn" href="https://www.instagram.com/ourtinyworld.co/">Follow @ourtinyworld.co</a></div><img src="img/asleep.jpg" alt="She sleeps, smiling, with a small heart above her"></div></section></main>
 <footer><div class="in">© 2026 Our Tiny World. Please share the drawings with credit.</div></footer>
 <dialog id="dlg" aria-labelledby="dt"><img id="di" alt=""><h3 id="dt"></h3><div class="row"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><button class="btn" id="shut">Close</button></div></dialog>
 <script src="comics.js"></script><script>
-{const $=i=>document.getElementById(i),g=$('grid');let n=0,l=20;
+{const $=i=>document.getElementById(i),film=$('film'),go=d=>film.scrollBy({left:d*film.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),g=$('grid');let n=0,l=20;
 const show=i=>{n=(i+comics.length)%comics.length;const c=comics[n];$('di').src=c.img;$('di').alt=c.alt;$('dt').textContent=c.title};
 comics.forEach((c,i)=>{const b=document.createElement('button'),s=document.createElement('span'),m=document.createElement('img'),t=document.createElement('b');b.className='card';m.src=c.img;m.alt=c.alt;t.textContent=c.title;s.append(m);b.append(s,t);b.onclick=()=>{show(i);$('dlg').showModal()};g.append(b)});
 $('prev').onclick=()=>show(n-1);$('next').onclick=()=>show(n+1);$('shut').onclick=()=>$('dlg').close();
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('dlg').onkeydown=e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)};
+$('fwd').onclick=()=>go(1);$('back').onclick=()=>go(-1);
 $('hug').onclick=()=>{l=l>=100?20:l+20;$('lvl').style.width=l+'%';$('lvl').style.background=l<40?'var(--red)':l<80?'#e9b52e':'#5cc05c';
 $('say').textContent=l===20?'Back to 20%. It was a long day.':l<100?`${l}%. Keep going.`:'100%. Fully charged.';$('hug').textContent=l>=100?'Start a new day':'Give them a hug';
 const s=$('stage');s.classList.remove('hug');void s.offsetWidth;if(l>20)s.classList.add('hug')}}
