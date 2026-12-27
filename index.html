@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Our Tiny World</title>
+<meta name="description" content="Tiny comics about being in love."><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#93a7dd;--deep:#1c2857;--yellow:#f7e48f;--pink:#fde1e7;--red:#c8202f;--ink:#23222a}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.55 Nunito,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Gaegu,cursive;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,48px)}p{margin:0}a{color:inherit}.in{max-width:1120px;margin:auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:26px;background:#fff;color:var(--ink);font:700 16px Nunito,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--yellow)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{background:var(--blue);overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}.logo{font-size:26px;text-decoration:none}
+nav div{display:flex;gap:4px}nav div a{padding:10px;font-weight:700;text-decoration:none}nav div a:hover{text-decoration:underline}
+.top{text-align:center;padding-block:clamp(24px,5vw,56px) 0}.top h1{font-size:clamp(52px,10vw,92px)}
+.top p{font-size:19px;margin:12px auto 22px;max-width:34ch}
+.hill{position:relative;margin-top:26px;height:clamp(230px,36vw,340px)}
+.hill::before{content:"";position:absolute;left:50%;top:52%;width:max(1500px,130vw);height:900px;transform:translateX(-50%);border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}
+.hill img{position:absolute;left:50%;bottom:22%;width:clamp(270px,38vw,400px);transform:translateX(-50%)}
+@media(max-width:480px){nav div a{padding:10px 7px;font-size:15px}.logo{font-size:22px}}
+</style>
+<header class="hero"><nav class="in"><a class="logo" href="#top">Our Tiny World</a><div><a href="#comics">Comics</a><a href="#about">About</a></div></nav>
+<div class="top in" id="top"><h1>Our Tiny World</h1><p>Little comics about being in love and mostly staying home.</p><a class="btn" href="#comics">Read the comics</a></div>
+<div class="hill"><img src="img/pair.png" alt="A curly-haired man asleep on his front, a long-haired woman asleep on his back"></div></header>
+<style>
+.comics{padding-block:64px 80px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:28px}
+.card{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;align-self:start}
+.card span{display:block;aspect-ratio:1;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.card:hover img{transform:scale(1.04)}
+.card b{display:block;font:700 24px/1.1 Gaegu,cursive;margin-top:10px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card b{font-size:21px}}
+</style>
+<main><section class="comics" id="comics"><div class="in"><h2>The comics</h2><div class="grid" id="grid"></div></div></section>
+<style>
+.charge{background:var(--pink);padding-block:64px}.charge .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.charge p{margin:12px 0 22px;max-width:40ch}.stage{text-align:center}.stage img{width:min(320px,80%);display:block;margin:18px auto 0}
+.bat{position:relative;width:150px;height:64px;margin:auto;border:4px solid var(--ink);border-radius:12px;padding:6px;background:#fff}
+.bat::after{content:"";position:absolute;right:-14px;top:16px;width:9px;height:24px;background:var(--ink);border-radius:0 5px 5px 0}
+.bat i{display:block;height:100%;border-radius:4px;transition:width .5s,background .5s}.stage.hug img{animation:hug .5s}@keyframes hug{40%{transform:scale(1.07,.94)}}
+@media(max-width:720px){.charge .in{grid-template-columns:1fr;gap:28px}.stage{order:-1}}
+</style>
+<section class="charge"><div class="in"><div><h2>Low battery? Try a hug</h2><p id="say" aria-live="polite">They are running on 20%. You know what to do.</p><button class="btn" id="hug">Give them a hug</button></div>
+<div class="stage" id="stage"><div class="bat"><i id="lvl" style="width:20%;background:var(--red)"></i></div><img src="img/two.png" alt="The couple standing side by side"></div></div></section>
+<style>
+.about{background:var(--deep);color:#fff;padding-block:72px}.about .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.about img{width:100%;max-width:380px;border-radius:14px;justify-self:end}.about p{margin:14px 0 0;max-width:52ch}.about .btn{margin-top:26px}
+footer{background:var(--deep);color:#d5dbf2;padding-block:0 28px;font-size:15px}
+@media(max-width:720px){.about .in{grid-template-columns:1fr;gap:32px}.about img{justify-self:start}}
+dialog{border:2px solid var(--ink);border-radius:18px;padding:18px;width:min(560px,94vw);background:#fff;color:var(--ink)}dialog::backdrop{background:rgb(28 40 87/.8)}
+dialog img{width:100%;max-height:62vh;object-fit:contain;display:block}dialog h3{font-size:30px;margin:12px 0 14px}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{padding:0 16px}.row .btn:last-child{margin-left:auto}
+</style>
+<section class="about" id="about"><div class="in"><div><h2>Two people, one small world</h2><p>He has big curly hair and blue pyjamas. She has long wavy hair and always wears yellow. They nap, share a sofa and miss each other from the next room.</p><p>New drawings go up on Instagram first. If one of them is about someone you know, send it to them.</p><a class="btn" href="https://www.instagram.com/ourtinyworld.co/">Follow @ourtinyworld.co</a></div><img src="img/night.jpg" alt="The couple asleep in bed under a starry sky"></div></section></main>
+<footer><div class="in">© 2026 Our Tiny World. Please share the drawings with credit.</div></footer>
+<dialog id="dlg" aria-labelledby="dt"><img id="di" alt=""><h3 id="dt"></h3><div class="row"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><button class="btn" id="shut">Close</button></div></dialog>
+<script src="comics.js"></script><script>
+{const $=i=>document.getElementById(i),g=$('grid');let n=0,l=20;
+const show=i=>{n=(i+comics.length)%comics.length;const c=comics[n];$('di').src=c.img;$('di').alt=c.alt;$('dt').textContent=c.title};
+comics.forEach((c,i)=>{const b=document.createElement('button'),s=document.createElement('span'),m=document.createElement('img'),t=document.createElement('b');b.className='card';m.src=c.img;m.alt=c.alt;t.textContent=c.title;s.append(m);b.append(s,t);b.onclick=()=>{show(i);$('dlg').showModal()};g.append(b)});
+$('prev').onclick=()=>show(n-1);$('next').onclick=()=>show(n+1);$('shut').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};$('dlg').onkeydown=e=>{if(e.key==='ArrowLeft')show(n-1);if(e.key==='ArrowRight')show(n+1)};
+$('hug').onclick=()=>{l=l>=100?20:l+20;$('lvl').style.width=l+'%';$('lvl').style.background=l<40?'var(--red)':l<80?'#e9b52e':'#5cc05c';
+$('say').textContent=l===20?'Back to 20%. It was a long day.':l<100?`${l}%. Keep going.`:'100%. Fully charged.';$('hug').textContent=l>=100?'Start a new day':'Give them a hug';
+const s=$('stage');s.classList.remove('hug');void s.offsetWidth;if(l>20)s.classList.add('hug')}}
+</script></body></html>
